@@ -1,0 +1,17 @@
+[build]
+  command = "pnpm build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "24"
+
+# The Contentful blog was removed. Send old blog links to the notes index.
+[[redirects]]
+  from = "/blog"
+  to = "/notes/"
+  status = 301
+
+[[redirects]]
+  from = "/blog/*"
+  to = "/notes/"
+  status = 301

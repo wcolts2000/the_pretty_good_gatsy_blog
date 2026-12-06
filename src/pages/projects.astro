@@ -1,0 +1,53 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Icons from '../components/Icons.astro';
+import { projects } from '../data/projects';
+import { site } from '../data/site';
+---
+
+<BaseLayout title="Projects" description="Freelance and early web projects by Sean Pheneger.">
+  <div class="container page">
+    <PageHeader eyebrow="Projects" title="Early projects">
+      <p>
+        These are freelance and personal projects from before my professional software work. For my
+        recent work on production web, mobile, and cloud applications, see <a href={site.portfolio}
+          >my portfolio</a
+        >.
+      </p>
+    </PageHeader>
+
+    <div class="project-grid">
+      {
+        projects.map((p) => (
+          <article class="card project">
+            <Image src={p.image} alt={p.imageAlt} widths={[400, 800, 1200]} sizes="(max-width: 700px) 100vw, 540px" />
+            <div class="project__body">
+              <h2>{p.name}</h2>
+              <p>{p.description}</p>
+              <ul class="tags" aria-label={`${p.name} technologies`}>
+                {p.tech.map((t) => (
+                  <li>{t}</li>
+                ))}
+              </ul>
+              <div class="project__links">
+                {p.code && (
+                  <a href={p.code} target="_blank" rel="noopener noreferrer">
+                    <Icons name="github" /> Code<span class="visually-hidden"> for {p.name}</span>
+                  </a>
+                )}
+                {p.live && (
+                  <a href={p.live} target="_blank" rel="noopener noreferrer">
+                    <Icons name="external" size={16} /> Live site<span class="visually-hidden"> for {p.name}</span>
+                  </a>
+                )}
+                {p.offline && <span class="project__offline">The live site is no longer online.</span>}
+              </div>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</BaseLayout>

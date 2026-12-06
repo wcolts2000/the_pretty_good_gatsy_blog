@@ -1,0 +1,33 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { formatDate, getSortedNotes } from '../../lib/format';
+
+export async function getStaticPaths() {
+  const notes = await getSortedNotes();
+  return notes.map((note) => ({ params: { id: note.id }, props: { note } }));
+}
+
+const { note } = Astro.props;
+const { Content } = await render(note);
+const year = note.data.date.getUTCFullYear();
+---
+
+<BaseLayout title={note.data.title} description={note.data.description}>
+  <article class="container page">
+    <header class="page-header">
+      <p class="eyebrow">Note</p>
+      <h1>{note.data.title}</h1>
+      <p class="muted">
+        <time datetime={note.data.date.toISOString().slice(0, 10)}>{formatDate(note.data.date)}</time>
+      </p>
+    </header>
+    <div class="notice" role="note">
+      <p>I wrote this note in {year}. Some of the tools, versions, and APIs in it may be out of date.</p>
+    </div>
+    <div class="prose">
+      <Content />
+    </div>
+    <a class="back-link" href="/notes/">← All notes</a>
+  </article>
+</BaseLayout>
