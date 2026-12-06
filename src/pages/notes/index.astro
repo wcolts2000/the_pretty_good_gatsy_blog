@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import NoteList from '../../components/NoteList.astro';
+import { getSortedNotes } from '../../lib/format';
+
+const notes = await getSortedNotes();
+---
+
+<BaseLayout title="Notes" description="Notes and code snippets from Lambda School, courses, and personal study.">
+  <div class="container page">
+    <PageHeader eyebrow="Notes" title="Notes and code snippets">
+      <p>
+        These are notes from Lambda School’s Full Stack Web Development program, various tutorials and
+        courses, and my own studies. They include links to source code, live examples, and code snippets.
+      </p>
+      <p>I wrote these from 2018 to 2019, so some of the tools and APIs in them have changed since.</p>
+    </PageHeader>
+    <NoteList notes={notes} />
+  </div>
+</BaseLayout>

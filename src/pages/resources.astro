@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import { resources } from '../data/resources';
+---
+
+<BaseLayout title="Resources" description="YouTube channels and playlists for learning web development.">
+  <div class="container page">
+    <PageHeader eyebrow="Resources" title="Useful resources and links">
+      <p>
+        These are some of the content creators and playlists that helped me learn web development. I watch
+        many more channels than this. To see the full list, <a
+          href="https://www.youtube.com/channel/UCCg7LOsRTzeoc9CUDDu0e9w/channels?view_as=subscriber"
+          >see my YouTube subscriptions</a
+        >. Most are about programming, with a few about music, graphic design, and gaming.
+      </p>
+    </PageHeader>
+
+    <ul class="resource-list">
+      {
+        resources.map((r) => (
+          <li class="card resource">
+            <div>
+              <h3>
+                <a href={r.channelLink} target="_blank" rel="noopener noreferrer">
+                  {r.channelName}
+                </a>
+              </h3>
+              <ul class="tags" aria-label={`${r.channelName} topics`}>
+                {r.topics.map((t) => (
+                  <li>{t}</li>
+                ))}
+              </ul>
+              <p>{r.summary}</p>
+            </div>
+            <iframe
+              class="resource__video"
+              src={`https://www.youtube-nocookie.com/embed/videoseries?list=${r.playlistId}`}
+              title={`${r.channelName} playlist`}
+              loading="lazy"
+              allow="accelerometer; encrypted-media; gyroscope; picture-in-picture"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen
+            />
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</BaseLayout>

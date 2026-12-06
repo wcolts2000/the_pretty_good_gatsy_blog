@@ -1,0 +1,20 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { formatDate } from '../lib/format';
+
+type Props = { notes: CollectionEntry<'notes'>[] };
+const { notes } = Astro.props;
+---
+
+<ol class="note-list">
+  {
+    notes.map((note) => (
+      <li>
+        <a href={`/notes/${note.id}/`}>
+          <span class="note-list__title">{note.data.title}</span>
+          <time datetime={note.data.date.toISOString().slice(0, 10)}>{formatDate(note.data.date)}</time>
+        </a>
+      </li>
+    ))
+  }
+</ol>

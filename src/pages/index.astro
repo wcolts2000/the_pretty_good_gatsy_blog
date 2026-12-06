@@ -1,0 +1,54 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import NoteList from '../components/NoteList.astro';
+import reno from '../assets/reno.jpg';
+import { site } from '../data/site';
+import { getSortedNotes } from '../lib/format';
+
+const notes = await getSortedNotes();
+
+const sections = [
+  { href: '/notes/', title: 'Notes', body: 'Notes and code snippets from classes and personal study.' },
+  { href: '/projects/', title: 'Projects', body: 'Freelance and early projects from before my professional work.' },
+  { href: '/resources/', title: 'Resources', body: 'YouTube channels and playlists that helped me learn.' },
+  { href: '/about/', title: 'About', body: 'How I went from running print shops to writing software.' },
+];
+---
+
+<BaseLayout>
+  <section class="hero" aria-labelledby="hero-heading">
+    <Image class="hero__bg" src={reno} alt="" widths={[800, 1400, 2000]} sizes="100vw" loading="eager" />
+    <div class="container hero__inner">
+      <p class="eyebrow">Full-Stack Software Engineer · Reno, NV</p>
+      <h1 id="hero-heading">{site.title}</h1>
+      <p>
+        This site holds my developer notes, the resources I learned from, and my early projects. For my
+        current work and experience, see my portfolio.
+      </p>
+      <div class="hero__actions">
+        <a class="button button--primary" href={site.portfolio}>Visit my portfolio</a>
+        <a class="button button--light" href="/notes/">Read the notes</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="container page">
+    <h2 class="visually-hidden">Sections</h2>
+    <ul class="section-grid">
+      {
+        sections.map((s) => (
+          <li>
+            <a class="card section-card" href={s.href}>
+              <h3>{s.title}</h3>
+              <p>{s.body}</p>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <h2 class="section-title">Latest notes</h2>
+    <NoteList notes={notes.slice(0, 4)} />
+  </div>
+</BaseLayout>
